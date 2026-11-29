@@ -50,9 +50,18 @@ test('Arabic other times', () => {
   yes(4, 15, ['اربعة و خمستاشر', 'أربعة وربع']);
 });
 
+test('Arabic feedback uses Standard Arabic while Egyptian answers remain valid', () => {
+  assert.equal(sayArabic(10, 45), 'الساعة الحادية عشرة إلا الربع');
+  assert.equal(sayArabic(3, 25), 'الساعة الثالثة وخمس وعشرون دقيقة');
+  assert.equal(sayArabic(12, 0), 'الساعة الثانية عشرة بالضبط');
+  yes(10, 45, ['الساعة الحادية عشرة إلا ربعًا', 'الساعة حداشر إلا الربع']);
+  yes(3, 20, ['الساعة الثالثة والثلث', 'تلاتة وتلت']);
+  yes(3, 40, ['الساعة الرابعة إلا ثلثًا']);
+});
+
 test('spoken phrases we show match the checker', () => {
   for (let h = 0; h < 12; h++) {
-    for (let m = 0; m < 60; m += 5) {
+    for (let m = 0; m < 60; m++) {
       assert.ok(isCorrect(sayEnglish(h, m), h, m), `${sayEnglish(h, m)} != ${h}:${m}`);
       assert.ok(isCorrect(sayArabic(h, m), h, m), `${sayArabic(h, m)} != ${h}:${m}`);
     }

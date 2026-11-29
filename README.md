@@ -1,4 +1,4 @@
-# Clock Quiz · كام الساعة؟
+# Clock Quiz · كم الساعة؟
 
 A small SolidJS app that helps children practise reading the time, in English and Arabic.
 
@@ -11,12 +11,12 @@ A small SolidJS app that helps children practise reading the time, in English an
 
 | English | Arabic |
 | --- | --- |
-| quarter to 11, a quarter to eleven, fifteen to eleven | حداشر إلا ربع، الساعة حداشر إلا الربع |
+| quarter to 11, a quarter to eleven, fifteen to eleven | الحادية عشرة إلا الربع، حداشر إلا ربع |
 | ten forty five, ten forty-five | عشرة وخمسة وأربعين، 10 و خمسة واربعين |
 | 10:45, 10.45, 10 45, 22:45 | ١٠:٤٥، ١٠ و ٤٥ |
 
 Also understood: o'clock, half past, half ten, "ten oh five", past/after/to/till/before;
-Egyptian and Standard Arabic: ونص، وربع، وتلت، إلا تلت، ونص إلا خمسة، ونص وخمسة، الحادية عشرة والنصف،
+Standard and Egyptian Arabic: الحادية عشرة والنصف، والثلث، ونص، وربع، وتلت، إلا تلت، ونص إلا خمسة، ونص وخمسة،
 diacritics, أ/إ/ا and ة/ه spelling variants, and Arabic-Indic digits.
 
 All the answer logic is in `src/timeParser.js` (`isCorrect(text, h, m)`); tests are in `tests/`.
