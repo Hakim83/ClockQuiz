@@ -1,0 +1,197 @@
+:root {
+  --blue: #4f7cff;
+  --green: #1fa855;
+  --red: #e0413a;
+  --ink: #1f2a44;
+  --bg: #f3f6ff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+.app {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+h1 {
+  margin: 8px 56px 0;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+/* language button: always the physical top-left corner, in both directions */
+.lang-btn {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+.score {
+  position: absolute;
+  top: max(20px, calc(env(safe-area-inset-top) + 8px));
+  right: 14px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+.mode-toggle button {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mode-toggle button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.clock-box {
+  width: min(80vw, 320px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.analog { width: 100%; height: 100%; }
+.analog .face { fill: #fff; stroke: var(--blue); stroke-width: 5; }
+.analog .tick { stroke: #9aa6c4; stroke-width: 1.5; stroke-linecap: round; }
+.analog .tick.big { stroke: var(--ink); stroke-width: 3; }
+.analog .num { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+.analog .hand { stroke-linecap: round; }
+.analog .hour { stroke: var(--ink); stroke-width: 7; }
+.analog .minute { stroke: var(--blue); stroke-width: 4.5; }
+.analog .pin { fill: var(--ink); }
+
+.digital {
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: clamp(4rem, 22vw, 6.5rem);
+  font-weight: 700;
+  background: var(--ink);
+  color: #7dffa8;
+  padding: 0.15em 0.4em;
+  border-radius: 18px;
+  letter-spacing: 0.04em;
+}
+.digital .colon { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.answer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field { position: relative; }
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.35rem; /* >=16px stops iOS from zooming in */
+  padding: 12px 48px;
+  text-align: center;
+  border: 3px solid #c8d1ea;
+  border-radius: 14px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus { border-color: var(--blue); }
+.field.right input { border-color: var(--green); box-shadow: 0 0 0 4px rgb(31 168 85 / 0.2); }
+.field.wrong input { border-color: var(--red); box-shadow: 0 0 0 4px rgb(224 65 58 / 0.2); }
+.field.wrong { animation: shake 0.3s; }
+
+.marker {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+.right .marker { color: var(--green); }
+.wrong .marker { color: var(--red); }
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.buttons { display: flex; gap: 10px; }
+.buttons button {
+  flex: 1;
+  min-height: 48px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.primary { background: var(--blue); color: #fff; border: none; }
+.primary:disabled { opacity: 0.5; }
+.secondary { background: #fff; color: var(--blue); border: 2px solid var(--blue); }
+
+.feedback { min-height: 3em; margin: 0; font-size: 1.15rem; font-weight: 600; }
+.feedback.right { color: var(--green); }
+.feedback.wrong { color: var(--red); }
+.spoken { display: block; font-weight: 500; color: var(--ink); margin-top: 4px; }
+
+/* microphone button: inside the text box, at the start side (left in English, right in Arabic) */
+.mic {
+  position: absolute;
+  inset-inline-start: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #eef2ff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.mic.on {
+  background: var(--red);
+  animation: pulse 1s ease-in-out infinite;
+}
+.mic:disabled { opacity: 0.4; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(224 65 58 / 0.5); }
+  50% { box-shadow: 0 0 0 8px rgb(224 65 58 / 0); }
+}
+.mic-error { color: #8a5a00; font-weight: 500; font-size: 1rem; }
